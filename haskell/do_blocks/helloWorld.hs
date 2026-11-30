@@ -1,4 +1,3 @@
-import Control.Applicative (Alternative(some))
 -- helloWorld.hs
 
 --
