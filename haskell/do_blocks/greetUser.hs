@@ -22,5 +22,5 @@
 main :: IO ()
 main = do
     putStr "What is your name? "
-    name <- getLine
+    name <- getLine  -- binding statement
     putStrLn ("Hello, " ++ name ++ "!")

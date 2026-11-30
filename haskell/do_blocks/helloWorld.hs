@@ -26,5 +26,5 @@
 --
 
 main :: IO ()
-main = do
-    putStrLn "Hello, world!"
+main = do 
+        putStrLn "Hello, world!"
