@@ -1,6 +1,5 @@
 -- threeRandomRolls.hs
 
--- oneRandomRoll.hs
 import System.Random
 -- may need to install, e.g.: cabal install --lib random 
 

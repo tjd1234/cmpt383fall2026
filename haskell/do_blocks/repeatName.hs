@@ -1,17 +1,18 @@
 -- repeatName.hs
 
+--
 -- This program reads a name and a number and prints the name that number of
 -- times. After the number is read from the user into numStr, we convert it to
 -- an Int using the read function:
 --
 --    let n = (read numStr) :: Int
 --
--- The :: Int is a type annotation, which tells the compiler that the result of
+-- The :: Int is a type annotation that tells the compiler that the result of
 -- the read function is an Int.
 --
--- Why do use let here, instead of, say, n <- (read numStr) :: Int? The reason
--- is that <- only works with functions that return IO values, and read returns
--- an Int in this case and so cannot work with <-.
+-- Why do we use let here, instead of, say, n <- (read numStr) :: Int? The
+-- reason is that <- only works with functions that return IO values, and read
+-- returns an Int in this case and so doesn't work with <-.
 --
 -- Once we have n, we pass it to the printName function that prints the name n
 -- times. Note that type of printName:
