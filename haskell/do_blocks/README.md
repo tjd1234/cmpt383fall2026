@@ -4,24 +4,23 @@ Here we show some "simple" programs that would appear at the beginning of a
 programming course using a language like Python or C. But they are not so simple
 in Haskell!
 
-The problem is that Haskell promises that all functions are pure, i.e. that give
-the same input, a function will *always* return the same output (and not have
-any other side effects, like modifying global variables).
+The problem is that Haskell promises that all functions are pure, i.e. that
+given the same input, a function will *always* return the same output (and not
+have any other side effects, like printing to the screen or modifying global
+variables).
 
-For example, imagine a Haskell function called `readChar` that reads one
-character from the keyboard typed by the user. While it's type could be
-`readChar :: Char`, it cannot be pure because the user could type any function,
-i.e. it doesn't always return the same input.
+Imagine a Haskell function called `readChar` that reads one character from the
+keyboard typed by the user. While it's type could be `readChar :: Char`, it
+cannot be pure because the user could type any character, i.e. it doesn't always
+return the same input.
 
 Things like I/O and random numbers --- operations that are fundamentally impure
 --- present a challenge for Haskell. Most other languages just bite the bullet
-in impure functions and allow them. e.g. this is what LISP does. But Haskell has
-a very different strategy: it allows impure functions inside special blocks.
-Haskell introduces a special type called `IO` explicitly designed for dealing
-with impure functions.
+and allow them. e.g. this is what LISP does. But Haskell has a very different
+strategy: it allows impure calculations using a special type called `IO`. 
 
-The following example programs show some simple and practical programs that
-demonstrate these concepts.
+In practice, `IO` types are usually used inside do-blocks. The following
+examples show some programs that demonstrate these this.
 
 - [helloWorld.hs](helloWorld.hs): prints "Hello, World!" to the console
 - [greetUser.hs](greetUser.hs): asks the user for their name and greets them
