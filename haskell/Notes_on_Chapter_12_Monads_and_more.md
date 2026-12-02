@@ -205,7 +205,7 @@ has a single value. Here is the standard `fmap` for `Maybe`:
 instance Functor Maybe where
 -- fmap :: (a -> b) -> Maybe a -> Maybe b
 fmap _ Nothing  = Nothing
-fmap f (Just x) = Just (f x)f
+fmap f (Just x) = Just (f x)
 
 > fmap (+1) (Just 2)
 Just 3
@@ -243,9 +243,9 @@ Here's an example with regular list mapping:
   fmap (g . h) [x, y, z]
 = [(g. h) x, (g . h) y, (g . h) z]
 = [g (h x), g (h y), g (h z)]
-= map g [h x, h y, h z]
-= map g (map h [x, y, z])
-= (map g) . (map h) [x, y, z]
+= fmap g [h x, h y, h z]
+= fmap g (fmap h [x, y, z])
+= (fmap g) . (fmap h) [x, y, z]
 ```
 
 [Haskell] can't enforce these laws, so it's up to the programmer to make sure
@@ -385,7 +385,13 @@ transform xs f = concat (map f xs)
 ```
 
 Read the type signature carefully, and make sure you understand why it has to be
-that.
+that. `concat` takes a list of list as input, and concatenates them into a list
+of values:
+
+```haskell
+> concat [[1], [2,3,4], [5,6], [], [8,9]]
+[1,2,3,4,5,6,8,9]
+```
 
 A **monad** generalizes `transform` to work with container types other than
 lists. So lets do that. Both `concat` and `map` are list-specific functions, and
