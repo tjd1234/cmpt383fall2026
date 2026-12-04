@@ -38,6 +38,7 @@ the in-class quiz or the final exam:
 - (1 hour) [introduction to do-notation](do_blocks/)
 - (1 hour) [Notes on Chapter 10 Interactive programming](Notes_on_Chapter_10_Interactive_programming.md)
 - (2 hour) [Notes on Chapter 12 Monads and more](Notes_on_Chapter_12_Monads_and_more.md)
-- (1 hour): [Testing with QuickCheck](Testing_with_QuickCheck.md)
+- (1 hour): [Testing with QuickCheck](quickcheck/Testing_with_QuickCheck.md)
+
 - (Optional, 1 hour) [Notes on Chapter 15 Lazy evaluation](Notes_on_Chapter_15_Lazy_evaluation.md)
 - (Optional, 1 hour): [Notes on Chapter 16 Reasoning about programs](Notes_on_Chapter_16_Reasoning_about_programs.md)

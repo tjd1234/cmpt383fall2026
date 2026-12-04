@@ -1,12 +1,12 @@
 ## Testing with QuickCheck
 
-To install [QuickCheck], run the following command:
+To install QuickCheck, run the following command:
 
 ```sh
 $ cabal install --lib QuickCheck
 ```
 
-[QuickCheck] is a that helps you test functions. [QuickCheck] does **property
+QuickCheck is a that helps you test functions. QuickCheck does **property
 testing**, i.e. it tests if a function satisfies a given **property**.
 
 For example, consider [quicksort](https://en.wikipedia.org/wiki/Quicksort). A
@@ -21,7 +21,7 @@ to biggest. Here are a few properties that hold for any sortable list `lst`:
 - `length lst == length (quicksort lst)` says that sorting doesn't change the
   size of the list
 
-With these properties in hand, we can now use the [QuickCheck] module to turn
+With these properties in hand, we can now use the QuickCheck module to turn
 these properties in practical tests:
 
 ```haskell
@@ -33,19 +33,16 @@ these properties in practical tests:
 
 import Test.QuickCheck
 
-quicksort :: Ord a => [a] -> [a]
-quicksort []     = []
-quicksort (x:xs) = smalls ++ [x] ++ bigs
-                 where smalls = quicksort [n | n <- xs, 
-                                               n <= x]
-                       bigs   = quicksort [n | n <- xs, 
-                                               n > x]
+quicksortGood :: Ord a => [a] -> [a]
+quicksortGood [] = []
+quicksortGood (pivot:rest) = (quicksortGood smalls) ++ [pivot] ++ (quicksortGood bigs)
+                              where smalls = filter (<=pivot) rest
+                                    bigs   = filter (>pivot) rest
 
 -- sorting is idempotent
 --
--- in general, a function f is idempotent if 
--- f (f x) = f x for all x, i.e. applying f twice gives 
--- the same result as applying it once
+-- a function f is idempotent if f (f x) = f x for all x, i.e. applying f twice
+-- gives the same result as applying it once
 prop_qs1 :: [Int] -> Bool
 prop_qs1 lst = quicksort (quicksort lst) == quicksort lst
 
@@ -79,16 +76,20 @@ Type `runTests` do the testing:
 ```
 
 Each call to `quickCheck` runs 100 *randomly chosen* inputs. If any of these
-inputs *don't* satisfy the property, then [QuickCheck] reports the input as
-causing a bug. Of course, just because all the tests pass doesn't guarantee
-`quicksort` is bug-free, but it gives us more confidence in its correctness. In
-practice, random testing often does a good job of catching bugs. Plus, many
-programmers find property tests more interesting to create than low-level
+inputs *don't* satisfy the property, then QuickCheck reports the input as
+causing a bug. 
+
+Of course, just because all the tests pass doesn't guarantee `quicksort` is
+bug-free, but it gives us more confidence in its correctness. In practice,
+random testing often does a good job of catching bugs. 
+
+Many programmers find property tests more interesting to create than low-level
 (input, output) pairs. The process of coming up with testable properties forces
 you to be very clear about what the function should do.
 
 ## Example of Finding a Bug
-Lets see what happens when [QuickCheck] finds a bug. Consider this incorrect
+
+Lets see what happens when QuickCheck finds a bug. Consider this incorrect
 quicksort:
 
 ```haskell
@@ -107,26 +108,28 @@ be `n <= x`. Here's the testing:
 +++ OK, passed 100 tests.
 +++ OK, passed 100 tests.
 +++ OK, passed 100 tests.
-*** Failed! Falsifiable (after 10 tests and 4 shrinks):    
-[4,4]
+*** Failed! Falsified (after 10 tests and 2 shrinks):    
+[3,3]
 ```
 
-The first few properties don't catch the bug --- [QuickCheck] can't guarantee to
-catch all problems! It's `prop_qs4` that catches the error, i.e. `prop_qs4`
-notices that the list returned by `quicksortBuggy` is not always the same length
-as the input list. It gives the list `[4,4]` as an example of a list that breaks
-the property, and now the programmer can trace through the function with example
-to see what's going wrong.
+The first three properties don't catch the bug --- QuickCheck can't guarantee to
+catch all problems! But `prop_qs4` catches the error, i.e. `prop_qs4` notices
+that the list returned by `quicksortBuggy` is not always the same length as the
+input list. It gives the list `[3,3]` as an example of a list that breaks the
+property, and now the programmer can trace through the function with example to
+see what's going wrong.
 
-[QuickCheck] said it did "4 shrinks" to get `[4,4]`. **Shrinking** is when
-[QuickCheck] uses heuristics (rules of thumb) to change an input that causes a
-failure into another input that is shorter, or simpler, and also causes a
-failure. Compared to randomly generated inputs, these shrunken inputs are often
-much easier for humans to read and use. 
+QuickCheck said it did "2 shrinks" to get `[3,3]`. A problem with randomly
+generated test cases is that they can be large and messy and hard for humans to
+read. **Shrinking** means simplifying the input that caused the failure into a
+smaller, easier to understand value. QuickCheck uses heuristics (rules of thumb)
+to do the shrinking, so it might not always work. But often it finds a nice,
+small value that you can use to help trace through the function to see why it
+failed.
 
 ## QuickCheck Example: last item of a list
 
-Let's use [QuickCheck] to test a function called `mylast` that is supposed to
+Let's use QuickCheck to test a function called `mylast` that is supposed to
 work the same as the standard `last` function (which returns the last element of
 a list):
 
@@ -204,7 +207,7 @@ The problem is that `prop_mylast1_bad` generates *any* list of `Int` values,
 including the empty list `[]`. But our property requires that `b` is non-empty.
 
 There are two ways to fix this. The first is to re-write the test using
-[QuickCheck]'s conditional operator, `==>`:
+QuickCheck's conditional operator, `==>`:
 
 ```haskell
 prop_mylast1 :: [Int] -> [Int] -> Property
@@ -225,14 +228,14 @@ careful when using `==>`: if your condition is very restrictive you may not end
 up doing many tests.
 
 A second fix is to write the test using the special type `NonEmptyList a`
-provided by [QuickCheck] :
+provided by QuickCheck:
 
 ```haskell
 prop_mylast1b :: NonEmptyList Int -> NonEmptyList Int -> Bool
 prop_mylast1b (NonEmpty a) (NonEmpty b) = mylast (a ++ b) == mylast b
 ```
 
-This ensures the random lists generated by [QuickCheck] to always have at least
+This ensures the random lists generated by QuickCheck to always have at least
 one element. Note that the return type is back to `Bool` again.
 
 Finally, we also have this property:
@@ -285,9 +288,10 @@ Here's a sample run:
 ```
 
 In practice, you only need one version of each property; the `==>` versions can
-probably be discarded.
+probably be deleted.
 
 ### Challenge: testing contains_all
+
 Implement and test the function `contains_all as bs` that returns `True` just
 when every element of `as` is also an element of `bs`. Both `as` and `bs` are
 lists of `Int`s. If `as` is empty, then `contains_all` returns `False`.
@@ -299,11 +303,13 @@ For example, `contains_all` works like this:
 True
 > contains_all [2,0,1] [9,4,1,0]
 False
+> contains_all [2,0,5] [9,2,4,1,0]
+False
 > contains_all [] [9,4,1,0]
 True
 ```
 
-Use [QuickCheck] for the testing. Test `contains_all` with **at least three**
+Use QuickCheck for the testing. Test `contains_all` with **at least three**
 different properties.
 
 ### Challenge: testing quicksort
@@ -317,23 +323,13 @@ for quicksort:
 ## Final Thoughts
 
 Property testing has proven to be quite popular with some programmers, and
-[QuickCheck]-like tools have appeared in other languages. For example, in
-[Python] the [Hypothesis](https://hypothesis.readthedocs.io/en/latest/) package
-offers [QuickCheck]-like testing for [Python] code.
+QuickCheck-like tools have appeared in other languages. For example, in Python
+the [Hypothesis](https://hypothesis.readthedocs.io/en/latest/) package offers
+QuickCheck-like testing for Python code.
 
 It's also worth noting that discovering and stating properties of functions can
-be good way to better understand a program and how it works. The careful
-attention to the details of a function can make you feel more confident that it
-is correct and that you understand it.
+be good way to better understand a program. Even if you don't use the properties
+for testing, they can give you insight into your programs.
 
-If you'd like to learning more about [QuickCheck], the [QuickCheck package
+If you'd like to learning more about QuickCheck, the [QuickCheck package
 page](https://hackage.haskell.org/package/QuickCheck) has more information.
-
-[Scheme]: https://en.wikipedia.org/wiki/Scheme_(programming_language)
-[Racket]: https://racket-lang.org/
-[LISP]: https://en.wikipedia.org/wiki/Lisp_(programming_language)
-[Java]: https://en.wikipedia.org/wiki/Java_(programming_language)
-[Prolog]: https://en.wikipedia.org/wiki/Prolog
-[Haskell]: https://en.wikipedia.org/wiki/Haskell_(programming_language)
-[Python]: https://en.wikipedia.org/wiki/Python_(programming_language)
-[QuickCheck]: https://hackage.haskell.org/package/QuickCheck
