@@ -31,14 +31,21 @@ The in-class Haskell quiz will be based on these notes:
 - (1 hour) [Approval Voting in Haskell](Approval_Voting_in_Haskell.md) (extended example)
 - (1 hour) [Notes on Chapter 8 Declaring types and classes](Notes_on_Chapter_8_Declaring_types_and_classes.md)
 
-Notes past this line are extra notes on Haskell, and will only be covered if
-there is time. If they are not discussed in class, they will **not** appear on
-the in-class quiz or the final exam:
+Only topics *before* this sentence appeared on the Haskell quiz (quiz 3).
 
 - (1 hour) [introduction to do-notation](do_blocks/)
 - (1 hour) [Notes on Chapter 10 Interactive programming](Notes_on_Chapter_10_Interactive_programming.md)
 - (2 hour) [Notes on Chapter 12 Monads and more](Notes_on_Chapter_12_Monads_and_more.md)
+  - only up to, and including, functors; topics past functors in the note are
+    not covered
+  - [bind_examples.hs](bind_examples.hs) has some examples of concrete "bind"
+    functions. While you don't need to know the theory of monads (which
+    motivates why we care about bind), the concrete bind functions are a good
+    example of writing Haskell functions
 - (1 hour): [Testing with QuickCheck](quickcheck/Testing_with_QuickCheck.md)
+
+Topics *before* this sentence could appear on the final exam. Topics below this
+sentence were not covered in the course.
 
 - (Optional, 1 hour) [Notes on Chapter 15 Lazy evaluation](Notes_on_Chapter_15_Lazy_evaluation.md)
 - (Optional, 1 hour): [Notes on Chapter 16 Reasoning about programs](Notes_on_Chapter_16_Reasoning_about_programs.md)

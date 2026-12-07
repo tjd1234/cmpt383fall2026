@@ -18,14 +18,22 @@ mylast_good1 []     = error "empty list"
 mylast_good1 [x]    = x
 mylast_good1 (_:xs) = mylast_good1 xs
 
--- mylast_good2 :: [a] -> a
--- mylast_good2 []  = error "empty list"
--- mylast_good2 lst = head (drop (n-1) lst)
---                    where n = length lst
+mylast_good2 :: [a] -> a
+mylast_good2 []  = error "empty list"
+mylast_good2 lst = head (drop (n-1) lst)
+                   where n = length lst
 
--- mylast_good3 :: [a] -> a
--- mylast_good3 []  = error "empty list"
--- mylast_good3 lst = head (reverse lst)
+mylast_good3 :: [a] -> a
+mylast_good3 []  = error "empty list"
+mylast_good3 lst = head (reverse lst)
+
+mylast_bad1 :: [a] -> a
+mylast_bad1 xs = head xs  -- should be head (reverse xs)
+
+mylast_bad2 :: [a] -> a
+mylast_bad2 [] = error "empty list"
+mylast_bad2 xs = xs !! (length xs)  -- should be length xs - 1
+
 
 mylast = mylast_good1
 
