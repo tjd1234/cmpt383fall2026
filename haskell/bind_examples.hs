@@ -21,7 +21,22 @@
 -- bind for lists
 ---
 bindlist :: [a] -> (a -> [b]) -> [b]
-bindlist xs foldl = concat (map foldl xs)
+bindlist xs f = concat (map f xs)
+
+--
+-- concat xs appends all the list in xs together, e.g
+-- > concat [[1], [2,3,4], [5,6]]
+-- [1,2,3,4,5,6]
+--
+-- E.g.
+-- > bindlist [1,2,3] (\x -> [x,x])
+-- [1,1,2,2,3,3]
+--
+-- > bindlist [-4,0,1,-2,3] (\x -> if x < 0 then [] else [x])
+-- [0,1,3]
+myfilter :: (a -> Bool) -> [a] -> [a]
+myfilter p xs = bindlist xs (\x -> if p x then [x] else [])
+
 
 -- pairs :: [a] -> [b] -> [(a, b)]
 -- pairs xs ys = xs >>= \x ->
@@ -40,21 +55,6 @@ pairs' xs ys = do
   [(x, y)]
 
 --
--- concat xs appends all the list in xs together, e.g
--- > concat [[1], [2,3,4], [5,6]]
--- [1,2,3,4,5,6]
---
--- E.g.
--- > bindlist [1,2,3] (\x -> [x,x])
--- [1,1,2,2,3,3]
---
--- > bindlist [-4,0,1,-2,3] (\x -> if x < 0 then [] else [x])
--- [0,1,3]
-myfilter :: (a -> Bool) -> [a] -> [a]
-myfilter p xs = bindlist xs (\x -> if p x then [x] else [])
-
-
---
 -- > bindmaybe (Just 3) (\x -> Just (2 * x))
 -- Just 6
 --
@@ -68,7 +68,7 @@ myfilter p xs = bindlist xs (\x -> if p x then [x] else [])
 -- Just 3
 bindmaybe :: Maybe a -> (a -> Maybe b) -> Maybe b
 bindmaybe Nothing  _ = Nothing
-bindmaybe (Just x) h = h x
+bindmaybe (Just x) f = f x
 
 
 addMaybe_basic :: Maybe Int -> Maybe Int -> Maybe Int
