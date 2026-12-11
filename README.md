@@ -11,7 +11,9 @@ work in progress and will be updated as the course progresses.
   - [Summer 2026 quiz](quizzes/quiz_Racket_383_summer2026.pdf) ([solution](quizzes/quiz_Racket_383_summer2026_sol.pdf))
     - Note that previous semester quizzes may not cover exactly the same topics
       as the current semester.
+  - [Racket quiz sample solutions](quizzes/quiz2_Racket_fall2026_sol.pdf)
 
 - [Haskell notes](haskell/README.md), [Haskell problem set](haskell/Haskell_problemset.md) 
+  - [Haskell quiz sample solutions](quizzes/quiz3_Haskell_383_fall2026_sol.pdf)
 
 Sample quizzes are available in the [quizzes](quizzes/) directory.

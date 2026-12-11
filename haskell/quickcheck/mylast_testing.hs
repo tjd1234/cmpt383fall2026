@@ -35,7 +35,7 @@ mylast_bad2 [] = error "empty list"
 mylast_bad2 xs = xs !! (length xs)  -- should be length xs - 1
 
 
-mylast = mylast_good1
+mylast = mylast_bad1
 
 -- bad property: it assumes a and b are not empty, but a list could be empty
 prop_mylast1_bad :: [Int] -> [Int] -> Bool
